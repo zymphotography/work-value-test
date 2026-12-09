@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的工作到底值不值？｜工作性价比测试</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #faf7f2;
+    color: #1a1a1a;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 24px 20px 48px; }
+  .hidden { display: none !important; }
+
+  /* ---------- start screen ---------- */
+  .start { padding-top: 18vh; text-align: center; }
+  .start .kicker { font-size: 14px; letter-spacing: .35em; color: #e60012; font-weight: 700; margin-bottom: 16px; }
+  .start h1 { font-size: 34px; line-height: 1.25; font-weight: 900; letter-spacing: .02em; }
+  .start .sub { margin-top: 14px; font-size: 17px; color: #555; }
+  .start .meta { margin-top: 8px; font-size: 14px; color: #999; }
+  .btn {
+    display: block; width: 100%; border: none; border-radius: 14px;
+    background: #e60012; color: #fff; font-size: 18px; font-weight: 700;
+    padding: 16px 0; margin-top: 40px; cursor: pointer;
+    font-family: inherit; letter-spacing: .1em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { background: #c40010; }
+  .btn.ghost { background: #fff; color: #1a1a1a; border: 1px solid #ddd; margin-top: 14px; }
+  .btn.ghost:active { background: #f0f0f0; }
+
+  /* ---------- question screen ---------- */
+  .progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .progress-track { flex: 1; height: 8px; background: #e8e2d9; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: #e60012; border-radius: 99px; transition: width .3s ease; }
+  .progress-label { font-size: 14px; color: #888; white-space: nowrap; }
+  .q-text { font-size: 22px; line-height: 1.5; font-weight: 800; margin-bottom: 24px; }
+  .opt {
+    display: block; width: 100%; text-align: left;
+    background: #fff; border: 1.5px solid #e3ddd2; border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 12px; cursor: pointer;
+    font-size: 16px; line-height: 1.55; color: #1a1a1a; font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:active, .opt.picked { border-color: #e60012; background: #fff5f5; }
+  .back { display: inline-block; margin-top: 10px; background: none; border: none; color: #999; font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; }
+
+  /* ---------- result screen ---------- */
+  .score-line { text-align: center; margin: 8px 0 4px; }
+  .score-line .num { font-size: 56px; font-weight: 900; line-height: 1; color: #e60012; }
+  .score-line .den { font-size: 20px; color: #999; font-weight: 700; }
+  .result-name { text-align: center; font-size: 30px; font-weight: 900; margin: 10px 0 16px; letter-spacing: .06em; }
+  .result-desc { font-size: 16px; line-height: 1.75; color: #333; margin-bottom: 22px; }
+  .card {
+    background: #111; border-radius: 18px; padding: 30px 24px 26px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .card .card-label { font-size: 12px; letter-spacing: .3em; color: #999; margin-bottom: 16px; }
+  .card .card-quote { font-size: 24px; line-height: 1.5; font-weight: 900; color: #ffe94a; }
+  .card .card-name { margin-top: 18px; font-size: 14px; color: #fff; letter-spacing: .2em; }
+  .card-hint { text-align: center; font-size: 13px; color: #999; margin-bottom: 26px; }
+  .next-box { background: #fff; border: 1.5px solid #e3ddd2; border-radius: 14px; padding: 18px; margin-bottom: 26px; }
+  .next-box h3 { font-size: 15px; margin-bottom: 8px; }
+  .next-box h3::before { content: "下一步　"; color: #e60012; }
+  .next-box p { font-size: 15px; line-height: 1.7; color: #444; }
+  .dims h3 { font-size: 15px; margin-bottom: 12px; }
+  .dim { margin-bottom: 12px; }
+  .dim .dim-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+  .dim .dim-top .dim-score { color: #888; }
+  .dim .dim-track { height: 8px; background: #e8e2d9; border-radius: 99px; overflow: hidden; }
+  .dim .dim-fill { height: 100%; background: #e60012; border-radius: 99px; }
+  .disclaimer { margin-top: 30px; font-size: 13px; line-height: 1.7; color: #999; text-align: center; }
+  .foot { margin-top: 36px; text-align: center; font-size: 13px; color: #bbb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- start -->
+  <section id="screen-start" class="start">
+    <div class="kicker">工作性价比测试</div>
+    <h1>你的工作<br>到底值不值？</h1>
+    <p class="sub">12 道题，八个维度，算出你的工作性价比</p>
+    <p class="meta">12 道题，约 2–3 分钟</p>
+    <button class="btn" id="btn-start">开始测试</button>
+  </section>
+
+  <!-- question -->
+  <section id="screen-q" class="hidden">
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">第 1 / 12 题</div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div id="opts"></div>
+    <button class="back hidden" id="btn-back">← 上一题</button>
+  </section>
+
+  <!-- result -->
+  <section id="screen-result" class="hidden">
+    <div class="score-line"><span class="num" id="score-num"></span><span class="den"> / 48 分</span></div>
+    <div class="result-name" id="result-name"></div>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="card">
+      <div class="card-label">你的工作到底值不值？</div>
+      <div class="card-quote" id="result-quote"></div>
+      <div class="card-name" id="result-card-name"></div>
+    </div>
+    <p class="card-hint">截图保存这张卡片，发给朋友看看</p>
+    <div class="next-box">
+      <h3></h3>
+      <p id="result-next"></p>
+    </div>
+    <div class="dims">
+      <h3>八个维度得分</h3>
+      <div id="dims-list"></div>
+    </div>
+    <button class="btn" id="btn-restart">重新测一次</button>
+    <p class="disclaimer">本测试是趣味娱乐，不是职业建议，也不是专业评估。换工作是大事，结合自己的实际情况再决定。</p>
+    <p class="foot">工作性价比测试</p>
+  </section>
+
+</div>
+
+<script>
+var QUESTIONS = [
+  { q: "每个月到手工资，跟你同行同岗位比，大概什么水平？", opts: [
+    { t: "比同行低一截，干的活还更多", s: 0 },
+    { t: "差不多持平，没高也没低", s: 1 },
+    { t: "比同行高一点，够得上辛苦费", s: 3 },
+    { t: "明显高于同行，拿着不亏心", s: 4 } ] },
+  { q: "把你每月实际投入的时间（在岗＋通勤＋加班）都算上，你的时薪大概是？", opts: [
+    { t: "时薪低得我都不敢细算", s: 0 },
+    { t: "跟楼下便利店兼职差不多", s: 1 },
+    { t: "比外面兼职高一截，还算过得去", s: 3 },
+    { t: "时薪拿得出手，时间没白花", s: 4 } ] },
+  { q: "上个月，你加了多少班？", opts: [
+    { t: "天天加班，准点下班像中彩票", s: 0 },
+    { t: "一周总有两三天要拖到很晚", s: 1 },
+    { t: "偶尔加一次，忙完就补回来", s: 3 },
+    { t: "基本不加班，下班时间是我的", s: 4 } ] },
+  { q: "每天上下班路上要花多久？", opts: [
+    { t: "单程一个半小时以上，地铁就是第二间办公室", s: 0 },
+    { t: "单程一小时左右，挤车挤到怀疑人生", s: 1 },
+    { t: "单程半小时内，还能听会儿歌", s: 3 },
+    { t: "十分钟左右，或者直接在家办公", s: 4 } ] },
+  { q: "周日晚上，你通常是什么状态？", opts: [
+    { t: "一想到周一就睡不着，越想越清醒", s: 0 },
+    { t: "躺着刷手机拖延，能晚睡一分钟是一分钟", s: 1 },
+    { t: "有点提不起劲，但洗个澡也就睡了", s: 3 },
+    { t: "该吃吃该睡睡，周一就是普通一天", s: 4 } ] },
+  { q: "在这份工作上，你最近一年有什么变化？", opts: [
+    { t: "原地踏步，干的活和去年一模一样", s: 0 },
+    { t: "学了点东西，但涨薪升职没我的份", s: 1 },
+    { t: "涨了一次薪，或者换了个更好的位置", s: 3 },
+    { t: "收入和能力一起往上走，路越走越宽", s: 4 } ] },
+  { q: "你的领导和同事，相处起来怎么样？", opts: [
+    { t: "领导只会画饼，同事之间互相提防", s: 0 },
+    { t: "面子上过得去，私下没什么话说", s: 1 },
+    { t: "大部分人都好说话，遇到事有人搭把手", s: 3 },
+    { t: "团队氛围好，领导拎得清，干活不憋屈", s: 4 } ] },
+  { q: "五险一金、年假、年终奖这些，你公司给得到位吗？", opts: [
+    { t: "该有的都没有，谈这些像在谈梦想", s: 0 },
+    { t: "有五险一金，但年假基本请不下来", s: 1 },
+    { t: "该有的都有，年假也能正常休", s: 3 },
+    { t: "福利齐全，年终奖也拿得出手", s: 4 } ] },
+  { q: "工作时间里，你能自己说了算的有多少？", opts: [
+    { t: "全程被盯着，连上厕所都要掐时间", s: 0 },
+    { t: "大部分时间被安排着，只能见缝插针摸会儿鱼", s: 1 },
+    { t: "活干完就能自己安排，时间比较自由", s: 3 },
+    { t: "弹性很大，结果导向，过程自己定", s: 4 } ] },
+  { q: "你做的事，公司看得见吗？", opts: [
+    { t: "干得多错得多，功劳全是别人的", s: 0 },
+    { t: "干好干坏一个样，没人提也没人问", s: 1 },
+    { t: "做得好会有人记得，偶尔还会被表扬", s: 3 },
+    { t: "付出有回响，升职加薪都看得见", s: 4 } ] },
+  { q: "这份工作对你身体的影响？", opts: [
+    { t: "天天熬夜加班，体检报告一年比一年难看", s: 0 },
+    { t: "腰酸脖子疼是常态，靠咖啡和止痛药顶着", s: 1 },
+    { t: "偶尔累，但睡一觉能缓过来", s: 3 },
+    { t: "作息规律，身体没被工作拖垮", s: 4 } ] },
+  { q: "如果明天有人给你一份薪水差不多的新工作，你会？", opts: [
+    { t: "马上走，一分钟都不想多待", s: 0 },
+    { t: "会认真考虑，反正现在这份也没什么可留恋的", s: 1 },
+    { t: "犹豫一下，毕竟现在这份也不算差", s: 3 },
+    { t: "不走，这份工我挺满意的", s: 4 } ] }
+];
+
+var RESULTS = [
+  { min: 0, max: 7, name: "血汗价",
+    desc: "你不是在上班，是在给公司打白工。钱没挣到多少，时间、身体、心情全搭进去了，月底一算账，时薪低得不敢细想。最扎心的是，这份工连「稳定」这个安慰奖都没给你。",
+    quote: "这班上得，还不如回家躺着。",
+    next: "先算真实时薪，月薪除以每月实际投入小时，拿着数字去谈；同步看看外面的机会，别裸辞。" },
+  { min: 8, max: 15, name: "倒贴班",
+    desc: "工资卡上的数字和你的付出对不上号。你每天搭进去的时间和精力，早就超过了这份工资该买的量。公司赚了你的便宜，你还安慰自己「至少稳定」。",
+    quote: "工资没涨，头发先没了。",
+    next: "找出最拖分的那一项，通常是通勤或者加班，先谈居家办公或调休，比等涨薪来得快。" },
+  { min: 16, max: 23, name: "凑合过",
+    desc: "这份工没什么大毛病，也没什么大盼头。待着不难受，走又舍不得，就这么一天天耗着。你不是没想法，是被「还行吧」这三个字按住了。",
+    quote: "说不上好，也不敢说不好。",
+    next: "年假先用掉，那是合同里写好的现金；再找领导谈一次薪，谈不拢就看看外面。" },
+  { min: 24, max: 31, name: "不亏",
+    desc: "总账算下来，你这份工不亏。钱和时间基本对得上，短板只有一两项。别小看这个结果，大部分人连「不亏」都够不上。",
+    quote: "不算赢，但也没输。",
+    next: "守住短板那一项，别让它恶化；该争取的补贴和调休别客气，都是你应得的。" },
+  { min: 32, max: 39, name: "赚到了",
+    desc: "你这份工，拿得出手。收入、时间、氛围，至少有两样明显高于平均线。很多人嘴上说「也就那样」，心里都清楚自己运气不错。",
+    quote: "这份工，拿得出手。",
+    next: "好工作要护着，每隔几个月复盘一次，别等变了才发现；省下的时间投到自己身上。" },
+  { min: 40, max: 48, name: "神仙班",
+    desc: "钱给够，时间留足，氛围还不憋屈——三样全占的人，百里挑一。别人以为你在凡尔赛，你只是在陈述事实。低调点，别到处说。",
+    quote: "别人以为我在凡尔赛，我只是在陈述事实。",
+    next: "低调享受，把省下的时间投到自己身上；好运气也是实力的一部分，守住它。" }
+];
+
+// dimension index: question numbers are 0-based here
+var DIMS = [
+  { name: "到手收入", qs: [0], max: 4 },
+  { name: "真实时薪", qs: [1, 8], max: 8 },
+  { name: "加班与强度", qs: [2], max: 4 },
+  { name: "通勤", qs: [3], max: 4 },
+  { name: "压力与情绪", qs: [4, 10], max: 8 },
+  { name: "成长与晋升", qs: [5, 9], max: 8 },
+  { name: "团队与氛围", qs: [6, 9], max: 8 },
+  { name: "稳定与保障", qs: [7], max: 4 }
+];
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var current = 0;
+
+var $ = function (id) { return document.getElementById(id); };
+
+function show(id) {
+  ["screen-start", "screen-q", "screen-result"].forEach(function (s) {
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  var qi = QUESTIONS[current];
+  $("progress-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("progress-label").textContent = "第 " + (current + 1) + " / " + QUESTIONS.length + " 题";
+  $("q-text").textContent = qi.q;
+  var box = $("opts");
+  box.innerHTML = "";
+  qi.opts.forEach(function (opt, i) {
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.textContent = opt.t;
+    if (answers[current] === opt.s && answers[current] !== null) { b.classList.add("picked"); }
+    b.addEventListener("click", function () {
+      answers[current] = opt.s;
+      b.classList.add("picked");
+      setTimeout(function () {
+        if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+        else { showResult(); }
+      }, 200);
+    });
+    box.appendChild(b);
+  });
+  $("btn-back").classList.toggle("hidden", current === 0);
+  show("screen-q");
+}
+
+function bandFor(total) {
+  for (var i = 0; i < RESULTS.length; i++) {
+    if (total >= RESULTS[i].min && total <= RESULTS[i].max) return RESULTS[i];
+  }
+  return RESULTS[RESULTS.length - 1];
+}
+
+function showResult() {
+  var total = 0;
+  answers.forEach(function (a) { total += (a === null ? 0 : a); });
+  var r = bandFor(total);
+  $("score-num").textContent = total;
+  $("result-name").textContent = r.name;
+  $("result-desc").textContent = r.desc;
+  $("result-quote").textContent = r.quote;
+  $("result-card-name").textContent = "· " + r.name + " ·";
+  $("result-next").textContent = r.next;
+  var list = $("dims-list");
+  list.innerHTML = "";
+  DIMS.forEach(function (d) {
+    var got = 0;
+    d.qs.forEach(function (qi) { got += (answers[qi] === null ? 0 : answers[qi]); });
+    var pct = Math.round(got / d.max * 100);
+    var row = document.createElement("div");
+    row.className = "dim";
+    row.innerHTML =
+      '<div class="dim-top"><span>' + d.name + '</span><span class="dim-score">' + got + ' / ' + d.max + '</span></div>' +
+      '<div class="dim-track"><div class="dim-fill" style="width:' + pct + '%"></div></div>';
+    list.appendChild(row);
+  });
+  show("screen-result");
+}
+
+$("btn-start").addEventListener("click", function () {
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  renderQuestion();
+});
+$("btn-back").addEventListener("click", function () {
+  if (current > 0) { current--; renderQuestion(); }
+});
+$("btn-restart").addEventListener("click", function () {
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  show("screen-start");
+});
+</script>
+</body>
+</html>
