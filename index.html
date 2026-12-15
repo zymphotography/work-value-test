@@ -5,77 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>你的工作到底值不值？｜工作性价比测试</title>
 <style>
+  /* hallmark: tokens only, no gradient text, one idea per screen; impeccable: no AI palette, no gray-on-color */
+  :root {
+    --paper: #faf6ef;
+    --ink: #16130e;
+    --ink-2: #4a4438;
+    --ink-3: #8a8172;
+    --red: #e60012;
+    --red-dark: #b8000e;
+    --yellow: #ffe94a;
+    --card: #14110c;
+    --line: #e3dac8;
+    --track: #eae1cf;
+    --white: #ffffff;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    background: #faf7f2;
-    color: #1a1a1a;
+    font-family: var(--font);
+    background: var(--paper);
+    color: var(--ink);
     line-height: 1.6;
     min-height: 100vh;
+    overflow-x: clip;
   }
   .wrap { max-width: 560px; margin: 0 auto; padding: 24px 20px 48px; }
   .hidden { display: none !important; }
+  button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
-  /* ---------- start screen ---------- */
-  .start { padding-top: 18vh; text-align: center; }
-  .start .kicker { font-size: 14px; letter-spacing: .35em; color: #e60012; font-weight: 700; margin-bottom: 16px; }
-  .start h1 { font-size: 34px; line-height: 1.25; font-weight: 900; letter-spacing: .02em; }
-  .start .sub { margin-top: 14px; font-size: 17px; color: #555; }
-  .start .meta { margin-top: 8px; font-size: 14px; color: #999; }
+  /* ---------- start screen: hook first ---------- */
+  .start { padding-top: 10vh; }
+  .start .kicker { font-size: 15px; font-weight: 800; color: var(--red); margin-bottom: 18px; }
+  .start h1 { font-size: 42px; line-height: 1.22; font-weight: 900; letter-spacing: .01em; overflow-wrap: break-word; }
+  .start h1 .mark { background: var(--yellow); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .start .sub { margin-top: 18px; font-size: 17px; color: var(--ink-2); line-height: 1.7; }
+  .bands { margin-top: 30px; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .bands .bands-q { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+  .bands .band-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bands .band-chip {
+    font-size: 15px; font-weight: 800; padding: 6px 14px;
+    border: 2px solid var(--ink); border-radius: 99px; background: var(--white);
+  }
+  .bands .band-chip.worst { background: var(--red); border-color: var(--red); color: var(--white); }
+  .bands .band-chip.best { background: var(--ink); color: var(--yellow); }
   .btn {
     display: block; width: 100%; border: none; border-radius: 14px;
-    background: #e60012; color: #fff; font-size: 18px; font-weight: 700;
-    padding: 16px 0; margin-top: 40px; cursor: pointer;
-    font-family: inherit; letter-spacing: .1em;
+    background: var(--red); color: var(--white); font-size: 19px; font-weight: 800;
+    padding: 17px 0; margin-top: 36px; cursor: pointer;
+    font-family: inherit; letter-spacing: .08em;
     -webkit-tap-highlight-color: transparent;
   }
-  .btn:active { background: #c40010; }
-  .btn.ghost { background: #fff; color: #1a1a1a; border: 1px solid #ddd; margin-top: 14px; }
-  .btn.ghost:active { background: #f0f0f0; }
+  .btn:active { background: var(--red-dark); }
+  .start .meta { margin-top: 14px; font-size: 14px; color: var(--ink-3); text-align: center; }
 
   /* ---------- question screen ---------- */
   .progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-  .progress-track { flex: 1; height: 8px; background: #e8e2d9; border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0; background: #e60012; border-radius: 99px; transition: width .3s ease; }
-  .progress-label { font-size: 14px; color: #888; white-space: nowrap; }
+  .progress-track { flex: 1; height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--red); border-radius: 99px; transition: transform .3s ease; transform-origin: left; }
+  .progress-label { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
   .q-text { font-size: 22px; line-height: 1.5; font-weight: 800; margin-bottom: 24px; }
   .opt {
     display: block; width: 100%; text-align: left;
-    background: #fff; border: 1.5px solid #e3ddd2; border-radius: 14px;
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 14px;
     padding: 16px 18px; margin-bottom: 12px; cursor: pointer;
-    font-size: 16px; line-height: 1.55; color: #1a1a1a; font-family: inherit;
+    font-size: 16px; line-height: 1.55; color: var(--ink); font-family: inherit;
     -webkit-tap-highlight-color: transparent;
   }
-  .opt:active, .opt.picked { border-color: #e60012; background: #fff5f5; }
-  .back { display: inline-block; margin-top: 10px; background: none; border: none; color: #999; font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; }
+  .opt:active, .opt.picked { border-color: var(--red); background: #fff5f5; }
+  .back { display: inline-block; margin-top: 10px; background: none; border: none; color: var(--ink-3); font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; }
 
   /* ---------- result screen ---------- */
   .score-line { text-align: center; margin: 8px 0 4px; }
-  .score-line .num { font-size: 56px; font-weight: 900; line-height: 1; color: #e60012; }
-  .score-line .den { font-size: 20px; color: #999; font-weight: 700; }
+  .score-line .num { font-size: 56px; font-weight: 900; line-height: 1; color: var(--red); }
+  .score-line .den { font-size: 20px; color: var(--ink-3); font-weight: 700; }
   .result-name { text-align: center; font-size: 30px; font-weight: 900; margin: 10px 0 16px; letter-spacing: .06em; }
-  .result-desc { font-size: 16px; line-height: 1.75; color: #333; margin-bottom: 22px; }
+  .result-desc { font-size: 16px; line-height: 1.75; color: var(--ink-2); margin-bottom: 22px; }
+
+  /* screenshot card: big verdict + score + punch line */
   .card {
-    background: #111; border-radius: 18px; padding: 30px 24px 26px;
+    --accent: var(--yellow);
+    background: var(--card); border-radius: 20px; padding: 34px 26px 28px;
     text-align: center; margin-bottom: 8px;
   }
-  .card .card-label { font-size: 12px; letter-spacing: .3em; color: #999; margin-bottom: 16px; }
-  .card .card-quote { font-size: 24px; line-height: 1.5; font-weight: 900; color: #ffe94a; }
-  .card .card-name { margin-top: 18px; font-size: 14px; color: #fff; letter-spacing: .2em; }
-  .card-hint { text-align: center; font-size: 13px; color: #999; margin-bottom: 26px; }
-  .next-box { background: #fff; border: 1.5px solid #e3ddd2; border-radius: 14px; padding: 18px; margin-bottom: 26px; }
+  .card .card-label { font-size: 14px; font-weight: 700; color: #b8ae9c; margin-bottom: 20px; }
+  .card .card-name { font-size: 52px; line-height: 1.15; font-weight: 900; letter-spacing: .08em; color: var(--accent); }
+  .card .card-score { margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--white); }
+  .card .card-score .card-num { font-size: 30px; font-weight: 900; color: var(--white); }
+  .card .card-rule { width: 44px; height: 4px; background: var(--accent); border-radius: 99px; margin: 24px auto; }
+  .card .card-quote { font-size: 27px; line-height: 1.45; font-weight: 900; color: var(--white); overflow-wrap: break-word; }
+  .card .card-foot { margin-top: 28px; font-size: 13px; font-weight: 700; color: #b8ae9c; }
+  .card-hint { text-align: center; font-size: 13px; color: var(--ink-3); margin-bottom: 26px; }
+
+  .next-box { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 26px; }
   .next-box h3 { font-size: 15px; margin-bottom: 8px; }
-  .next-box h3::before { content: "下一步　"; color: #e60012; }
-  .next-box p { font-size: 15px; line-height: 1.7; color: #444; }
+  .next-box h3::before { content: "下一步　"; color: var(--red); }
+  .next-box p { font-size: 15px; line-height: 1.7; color: var(--ink-2); }
   .dims h3 { font-size: 15px; margin-bottom: 12px; }
   .dim { margin-bottom: 12px; }
   .dim .dim-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
-  .dim .dim-top .dim-score { color: #888; }
-  .dim .dim-track { height: 8px; background: #e8e2d9; border-radius: 99px; overflow: hidden; }
-  .dim .dim-fill { height: 100%; background: #e60012; border-radius: 99px; }
-  .disclaimer { margin-top: 30px; font-size: 13px; line-height: 1.7; color: #999; text-align: center; }
-  .foot { margin-top: 36px; text-align: center; font-size: 13px; color: #bbb; }
+  .dim .dim-top .dim-score { color: var(--ink-3); }
+  .dim .dim-track { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .dim .dim-fill { height: 100%; background: var(--red); border-radius: 99px; }
+  .disclaimer { margin-top: 30px; font-size: 13px; line-height: 1.7; color: var(--ink-3); text-align: center; }
+  .foot { margin-top: 36px; text-align: center; font-size: 13px; color: var(--ink-3); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -84,10 +121,21 @@
   <!-- start -->
   <section id="screen-start" class="start">
     <div class="kicker">工作性价比测试</div>
-    <h1>你的工作<br>到底值不值？</h1>
-    <p class="sub">12 道题，八个维度，算出你的工作性价比</p>
-    <p class="meta">12 道题，约 2–3 分钟</p>
-    <button class="btn" id="btn-start">开始测试</button>
+    <h1>你时薪，<br>可能不如<span class="mark">奶茶店兼职</span>。</h1>
+    <p class="sub">月薪看着还行，摊上加班、通勤、压力之后，<br>这份工到底值不值？12 道题算给你看。</p>
+    <div class="bands">
+      <p class="bands-q">测完你会落进六档里的一档，你是哪一档？</p>
+      <div class="band-row">
+        <span class="band-chip worst">血汗价</span>
+        <span class="band-chip">倒贴班</span>
+        <span class="band-chip">凑合过</span>
+        <span class="band-chip">不亏</span>
+        <span class="band-chip">赚到了</span>
+        <span class="band-chip best">神仙班</span>
+      </div>
+    </div>
+    <button class="btn" id="btn-start">开始算账</button>
+    <p class="meta">12 道题 · 约 2 分钟 · 结果卡可截图</p>
   </section>
 
   <!-- question -->
@@ -106,10 +154,13 @@
     <div class="score-line"><span class="num" id="score-num"></span><span class="den"> / 48 分</span></div>
     <div class="result-name" id="result-name"></div>
     <p class="result-desc" id="result-desc"></p>
-    <div class="card">
+    <div class="card" id="result-card">
       <div class="card-label">你的工作到底值不值？</div>
-      <div class="card-quote" id="result-quote"></div>
       <div class="card-name" id="result-card-name"></div>
+      <div class="card-score"><span class="card-num" id="result-card-score"></span> / 48 分</div>
+      <div class="card-rule"></div>
+      <div class="card-quote" id="result-quote"></div>
+      <div class="card-foot">工作性价比测试</div>
     </div>
     <p class="card-hint">截图保存这张卡片，发给朋友看看</p>
     <div class="next-box">
@@ -194,27 +245,27 @@ var QUESTIONS = [
 var RESULTS = [
   { min: 0, max: 7, name: "血汗价",
     desc: "你不是在上班，是在给公司打白工。钱没挣到多少，时间、身体、心情全搭进去了，月底一算账，时薪低得不敢细想。最扎心的是，这份工连「稳定」这个安慰奖都没给你。",
-    quote: "这班上得，还不如回家躺着。",
+    quote: "我上班，是在给老板做慈善。", accent: "#ff5147",
     next: "先算真实时薪，月薪除以每月实际投入小时，拿着数字去谈；同步看看外面的机会，别裸辞。" },
   { min: 8, max: 15, name: "倒贴班",
     desc: "工资卡上的数字和你的付出对不上号。你每天搭进去的时间和精力，早就超过了这份工资该买的量。公司赚了你的便宜，你还安慰自己「至少稳定」。",
-    quote: "工资没涨，头发先没了。",
+    quote: "工资没涨，头发先没了。", accent: "#ff8a3d",
     next: "找出最拖分的那一项，通常是通勤或者加班，先谈居家办公或调休，比等涨薪来得快。" },
   { min: 16, max: 23, name: "凑合过",
     desc: "这份工没什么大毛病，也没什么大盼头。待着不难受，走又舍不得，就这么一天天耗着。你不是没想法，是被「还行吧」这三个字按住了。",
-    quote: "说不上好，也不敢说不好。",
+    quote: "不跑，是因为还没疼够。", accent: "#ffc93d",
     next: "年假先用掉，那是合同里写好的现金；再找领导谈一次薪，谈不拢就看看外面。" },
   { min: 24, max: 31, name: "不亏",
     desc: "总账算下来，你这份工不亏。钱和时间基本对得上，短板只有一两项。别小看这个结果，大部分人连「不亏」都够不上。",
-    quote: "不算赢，但也没输。",
+    quote: "这钱，挣得心安理得。", accent: "#a8d93d",
     next: "守住短板那一项，别让它恶化；该争取的补贴和调休别客气，都是你应得的。" },
   { min: 32, max: 39, name: "赚到了",
     desc: "你这份工，拿得出手。收入、时间、氛围，至少有两样明显高于平均线。很多人嘴上说「也就那样」，心里都清楚自己运气不错。",
-    quote: "这份工，拿得出手。",
+    quote: "我的班，别人抢着上。", accent: "#3ddc97",
     next: "好工作要护着，每隔几个月复盘一次，别等变了才发现；省下的时间投到自己身上。" },
   { min: 40, max: 48, name: "神仙班",
     desc: "钱给够，时间留足，氛围还不憋屈——三样全占的人，百里挑一。别人以为你在凡尔赛，你只是在陈述事实。低调点，别到处说。",
-    quote: "别人以为我在凡尔赛，我只是在陈述事实。",
+    quote: "不是凡尔赛，是真香。", accent: "#ffd700",
     next: "低调享受，把省下的时间投到自己身上；好运气也是实力的一部分，守住它。" }
 ];
 
@@ -244,7 +295,8 @@ function show(id) {
 
 function renderQuestion() {
   var qi = QUESTIONS[current];
-  $("progress-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("progress-fill").style.width = "100%";
+  $("progress-fill").style.transform = "scaleX(" + (current / QUESTIONS.length) + ")";
   $("progress-label").textContent = "第 " + (current + 1) + " / " + QUESTIONS.length + " 题";
   $("q-text").textContent = qi.q;
   var box = $("opts");
@@ -284,7 +336,9 @@ function showResult() {
   $("result-name").textContent = r.name;
   $("result-desc").textContent = r.desc;
   $("result-quote").textContent = r.quote;
-  $("result-card-name").textContent = "· " + r.name + " ·";
+  $("result-card-name").textContent = r.name;
+  $("result-card-score").textContent = total;
+  $("result-card").style.setProperty("--accent", r.accent);
   $("result-next").textContent = r.next;
   var list = $("dims-list");
   list.innerHTML = "";
